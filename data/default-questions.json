@@ -1,0 +1,112 @@
+[
+  {
+    "id": "q1",
+    "type": "test",
+    "question": "¿Qué necesita una semilla principalmente para empezar a germinar?",
+    "options": [
+      "Agua, oxígeno y temperatura adecuada",
+      "Abono químico fuerte desde el primer día",
+      "Luz solar directa las 24 horas",
+      "Viento frío de montaña"
+    ],
+    "correctIndex": 0,
+    "explanation": "La germinación se activa con humedad (agua), oxígeno y una temperatura templada; muchas semillas ni siquiera necesitan luz al principio."
+  },
+  {
+    "id": "q2",
+    "type": "vf",
+    "question": "Las lombrices de tierra son perjudiciales para las raíces de las plantas del huerto.",
+    "options": ["Verdadero", "Falso"],
+    "correctIndex": 1,
+    "explanation": "¡Falso! Las lombrices airean la tierra, mejoran el drenaje y producen humus muy nutritivo."
+  },
+  {
+    "id": "q3",
+    "type": "test",
+    "question": "¿Cuál es la mejor hora del día para regar el jardín en verano?",
+    "options": [
+      "A mediodía, con el sol más fuerte",
+      "A primera hora de la mañana o al atardecer",
+      "Justo cuando hace más viento",
+      "Solo una vez al mes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Regar temprano o al caer la tarde evita que el agua se evapore rápido y protege las hojas del efecto lupa."
+  },
+  {
+    "id": "q4",
+    "type": "test",
+    "question": "¿Qué función principal cumplen las hojas mediante la fotosíntesis?",
+    "options": [
+      "Sujetar la planta bajo tierra",
+      "Atraer piedras hacia el tallo",
+      "Fabricar alimento usando luz solar, agua y CO₂",
+      "Enfriar las raíces por la noche"
+    ],
+    "correctIndex": 2,
+    "explanation": "La clorofila de las hojas capta la luz del sol para transformar agua y dióxido de carbono en azúcares y oxígeno."
+  },
+  {
+    "id": "q5",
+    "type": "vf",
+    "question": "Las macetas necesitan agujeros de drenaje en la base para evitar que las raíces se pudran.",
+    "options": ["Verdadero", "Falso"],
+    "correctIndex": 0,
+    "explanation": "¡Verdadero! Si el agua se encharca en el fondo, las raíces se quedan sin oxígeno y pueden pudrirse."
+  },
+  {
+    "id": "q6",
+    "type": "test",
+    "question": "¿Qué insecto es un gran aliado del huerto porque devora pulgones?",
+    "options": [
+      "La mariquita",
+      "El caracol",
+      "La oruga de la col",
+      "El mosquito tigre"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tanto las mariquitas adultas como sus larvas son depredadoras naturales de los pulgones."
+  },
+  {
+    "id": "q7",
+    "type": "test",
+    "question": "¿Para qué sirve el acolchado o 'mulching' (cubrir el suelo con paja u hojas secas)?",
+    "options": [
+      "Para impedir que llueva",
+      "Para conservar la humedad, frenar malas hierbas y proteger el suelo",
+      "Para oscurecer las flores",
+      "Para endurecer la tierra como cemento"
+    ],
+    "correctIndex": 1,
+    "explanation": "El acolchado actúa como una manta natural que mantiene el suelo fresco, húmedo y con menos hierbas no deseadas."
+  },
+  {
+    "id": "q8",
+    "type": "vf",
+    "question": "El compost se elabora mezclando restos orgánicos vegetales como cáscaras, hojas secas y posos de café.",
+    "options": ["Verdadero", "Falso"],
+    "correctIndex": 0,
+    "explanation": "¡Verdadero! El compostaje recicla restos orgánicos en un abono rico para la tierra."
+  },
+  {
+    "id": "q9",
+    "type": "test",
+    "question": "¿Qué parte de la flor produce el polen necesario para que muchas plantas formen frutos?",
+    "options": [
+      "Los estambres",
+      "Los sépalos",
+      "El tallo leñoso",
+      "La raíz secundaria"
+    ],
+    "correctIndex": 0,
+    "explanation": "Los estambres producen el polen que abejas, viento u otros polinizadores llevan hasta el pistilo."
+  },
+  {
+    "id": "q10",
+    "type": "vf",
+    "question": "Todas las plantas necesitan exactamente la misma cantidad de agua y de sol directo.",
+    "options": ["Verdadero", "Falso"],
+    "correctIndex": 1,
+    "explanation": "¡Falso! Un cactus necesita muy poca agua y mucho sol, mientras que un helecho prefiere sombra y humedad constante."
+  }
+]
