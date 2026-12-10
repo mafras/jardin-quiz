@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const MAX_POTS = 14;
 
@@ -32,19 +33,17 @@ function loadDefaultQuestions() {
 
 function generateRoomCode(existingRooms) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let attempt = 0; attempt < 100; attempt++) {
-    code = '';
+  while (true) {
+    let code = '';
     for (let i = 0; i < 4; i++) {
-      code += chars[Math.floor(Math.random() * chars.length)];
+      code += chars[crypto.randomInt(chars.length)];
     }
     if (!existingRooms.has(code)) return code;
   }
-  return String(Math.floor(1000 + Math.random() * 9000));
 }
 
 function generateToken() {
-  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  return crypto.randomBytes(32).toString('base64url');
 }
 
 function computeStageAndHeight(points, totalQuestions, maxCurrentPoints) {
