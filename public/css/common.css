@@ -1,0 +1,141 @@
+:root {
+  --bg-cream: #faf7ef;
+  --bg-card: #ffffff;
+  --ink: #163020;
+  --ink-muted: #526b5a;
+  --green-900: #14532d;
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-100: #dcfce7;
+  --earth: #8b5a2b;
+  --earth-dark: #5c3a21;
+  --gold: #facc15;
+  --silver: #cbd5e1;
+  --bronze: #d97706;
+  --shadow-sm: 0 4px 12px rgba(20, 50, 30, 0.08);
+  --shadow-md: 0 12px 28px rgba(20, 50, 30, 0.12);
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg-cream);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #15803d, 0 8px 18px rgba(22, 163, 74, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2dd468 0%, #16a34a 100%);
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #b45309, 0 8px 18px rgba(217, 119, 6, 0.25);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--green-900);
+  border: 2px solid #cbe7d2;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  border: 1.5px solid rgba(22, 48, 32, 0.14);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Watering can drops animation */
+.watering-can-svg .can-drop {
+  animation: canDropFall 0.65s infinite ease-in;
+}
+.watering-can-svg .d2 {
+  animation-delay: 0.18s;
+}
+.watering-can-svg .d3 {
+  animation-delay: 0.34s;
+}
+
+@keyframes canDropFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, 24px) scale(1.1);
+  }
+}
+
+.leader-crown {
+  animation: crownFloat 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes crownFloat {
+  0%, 100% {
+    transform: translate(46px, 3px);
+  }
+  50% {
+    transform: translate(46px, 0px);
+  }
+}
