@@ -268,6 +268,12 @@ class GameStore {
     return { ok: true, optionIndex: idx, responseMs };
   }
 
+  shouldAutoCloseQuestion(room) {
+    if (!room || room.phase !== 'question') return false;
+    const connectedPlayers = [...room.players.values()].filter((player) => player.connected);
+    return connectedPlayers.length > 0 && connectedPlayers.every((player) => room.answers.has(player.id));
+  }
+
   closeQuestion(room) {
     if (!room || room.phase !== 'question') return null;
     const q = room.questions[room.currentQuestionIndex];

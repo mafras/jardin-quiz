@@ -483,6 +483,9 @@ io.on('connection', (socket) => {
       if (typeof cb === 'function') cb(result);
       return;
     }
+    if (store.shouldAutoCloseQuestion(room)) {
+      store.closeQuestion(room);
+    }
     broadcastRoom(room);
     if (typeof cb === 'function') cb(result);
   });
@@ -494,6 +497,9 @@ io.on('connection', (socket) => {
         const player = room.players.get(socket.data.playerId);
         if (player && player.socketId === socket.id) {
           player.connected = false;
+          if (store.shouldAutoCloseQuestion(room)) {
+            store.closeQuestion(room);
+          }
           broadcastRoom(room);
         }
       }
