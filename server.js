@@ -372,9 +372,17 @@ io.on('connection', (socket) => {
   });
 
   socket.on('player:submit_answer', (payload = {}, cb) => {
-    const room = store.getRoom(payload.code || socket.data.roomCode);
-    const playerId = socket.data.playerId || payload.playerId;
-    if (!room || !playerId) {
+    const room = socket.data.role === 'player' ? store.getRoom(socket.data.roomCode) : null;
+    const playerId = socket.data.playerId;
+    const player = room && room.players.get(playerId);
+    const requestedCode = payload.code ? String(payload.code).trim().toUpperCase() : null;
+    if (
+      !room ||
+      !player ||
+      player.socketId !== socket.id ||
+      !player.connected ||
+      (requestedCode && requestedCode !== room.code)
+    ) {
       if (typeof cb === 'function') cb({ error: 'Sesión no válida. Vuelve a unirte.' });
       return;
     }
