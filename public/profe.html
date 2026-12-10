@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profe · Jardín Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/profe.css" />
+</head>
+<body>
+  <div class="profe-app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand">🌱 <span>Jardín Quiz</span></a>
+        <div class="room-pill" title="Código de sala">
+          <span class="room-pill-label">SALA</span>
+          <strong id="top-room-code">----</strong>
+        </div>
+        <button id="btn-show-qr" class="btn btn-ghost btn-sm" title="Ver QR de acceso">📱 Ver QR</button>
+      </div>
+      <div class="topbar-right">
+        <span class="players-counter" id="players-counter">🪴 0 / 14 macetas</span>
+        <button id="btn-open-questions" class="btn btn-secondary btn-sm">
+          📚 <span id="questions-count-label">Preguntas (10)</span>
+        </button>
+        <button id="btn-new-room" class="btn btn-ghost btn-sm">✨ Nueva sala</button>
+      </div>
+    </header>
+
+    <!-- Upper Dynamic Control Stage -->
+    <section class="upper-stage" id="upper-stage">
+      <!-- LOBBY VIEW -->
+      <div id="view-lobby" class="stage-view lobby-view">
+        <div class="qr-panel">
+          <img id="lobby-qr-img" alt="Código QR para unirse" />
+          <div class="qr-caption">Escanea con el móvil</div>
+        </div>
+        <div class="lobby-info">
+          <div class="lobby-tag" id="lobby-network-tag">Comprobando enlace...</div>
+          <div class="code-display">
+            <span>Entra en <strong id="lobby-clean-host" class="clean-host-pill">...</strong> con el código:</span>
+            <strong id="lobby-room-code">----</strong>
+          </div>
+          <div class="join-url-box">
+            <span id="lobby-join-url">Cargando enlace...</span>
+            <button id="btn-copy-url" class="btn btn-ghost btn-xs">Copiar enlace</button>
+          </div>
+          <div class="lobby-pack-info">
+            <span>📦 Mazo activo: <strong id="lobby-pack-name">Preguntas de ejemplo</strong> (<span id="lobby-pack-count">10</span> preguntas)</span>
+          </div>
+          <div class="lobby-actions">
+            <button id="btn-start-game" class="btn btn-primary btn-lg">
+              🚀 Empezar juego
+            </button>
+            <button id="btn-lobby-questions" class="btn btn-secondary">
+              📥 Cargar Excel / CSV / JSON
+            </button>
+          </div>
+          <p class="lobby-hint" id="lobby-hint">
+            Cuando los alumnos entren, sus macetas aparecerán abajo empezando como semilla (máximo 14 en pantalla).
+          </p>
+        </div>
+      </div>
+
+      <!-- QUESTION / REVEAL VIEW -->
+      <div id="view-question" class="stage-view question-view hidden">
+        <div class="q-header-row">
+          <div class="q-badges">
+            <span class="q-progress" id="q-progress">Pregunta 1 / 10</span>
+            <span class="q-type-badge" id="q-type-badge">Tipo Test</span>
+          </div>
+          <div class="q-controls">
+            <div class="answered-pill" id="answered-pill">
+              <span id="answered-text">0 / 0 respondieron</span>
+            </div>
+            <button id="btn-close-question" class="btn btn-amber">
+              🔒 Cerrar pregunta
+            </button>
+            <button id="btn-next-question" class="btn btn-primary hidden">
+              ➡️ Siguiente pregunta
+            </button>
+          </div>
+        </div>
+
+        <h2 class="q-text" id="q-text">Cargando pregunta...</h2>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <!-- Reveal Banner (shown after closing question) -->
+        <div class="reveal-banner hidden" id="reveal-banner">
+          <div class="podium-strip" id="podium-strip"></div>
+          <div class="explanation-strip hidden" id="explanation-strip"></div>
+        </div>
+      </div>
+
+      <!-- FINISHED VIEW -->
+      <div id="view-finished" class="stage-view finished-view hidden">
+        <div class="finished-header">
+          <div>
+            <div class="finished-tag">🏆 ¡Fin de la partida!</div>
+            <h2>Podio del Jardín</h2>
+          </div>
+          <div class="finished-actions">
+            <button id="btn-play-again" class="btn btn-primary">
+              🌱 Jugar otra vez (mismas macetas)
+            </button>
+            <button id="btn-finished-questions" class="btn btn-secondary">
+              📚 Cambiar preguntas
+            </button>
+          </div>
+        </div>
+        <div class="final-podium-cards" id="final-podium-cards"></div>
+      </div>
+    </section>
+
+    <!-- Lower Always-Visible 14-Pot Garden Stage -->
+    <section class="garden-stage" id="garden-stage">
+      <div class="garden-sky-decor" aria-hidden="true">
+        <div class="sun-glow"></div>
+        <div class="cloud cloud-1">☁️</div>
+        <div class="cloud cloud-2">☁️</div>
+      </div>
+
+      <!-- Rain Overlay for general rain animation -->
+      <div class="rain-overlay hidden" id="rain-overlay" aria-hidden="true"></div>
+
+      <!-- Status Toast on Garden -->
+      <div class="garden-phase-toast hidden" id="garden-phase-toast"></div>
+
+      <!-- 14 Pots Row -->
+      <div class="pots-grid" id="pots-grid"></div>
+
+      <!-- Greenhouse wooden shelf -->
+      <div class="garden-shelf" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <!-- Questions Manager Modal -->
+  <div class="modal-backdrop hidden" id="questions-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>📚 Gestionar Preguntas</h3>
+          <p class="modal-sub">Sustituye las preguntas de ejemplo subiendo un archivo Excel (.xlsx), CSV o JSON.</p>
+        </div>
+        <button id="btn-close-modal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="templates-bar">
+          <span class="templates-label">Plantillas de ejemplo:</span>
+          <a href="/api/templates/xlsx" class="btn btn-secondary btn-sm" download>📊 Descargar Excel (.xlsx)</a>
+          <a href="/api/templates/csv" class="btn btn-secondary btn-sm" download>📄 Descargar CSV (.csv)</a>
+          <a href="/api/templates/json" class="btn btn-secondary btn-sm" download>🧩 Descargar JSON (.json)</a>
+          <button id="btn-reset-default-questions" class="btn btn-ghost btn-sm">♻️ Restaurar ejemplo</button>
+        </div>
+
+        <label class="dropzone" id="upload-dropzone" for="file-upload-input">
+          <input type="file" id="file-upload-input" accept=".xlsx,.csv,.json" hidden />
+          <div class="dropzone-icon">📂</div>
+          <div class="dropzone-title">Haz clic o arrastra aquí tu archivo <strong>.xlsx, .csv o .json</strong></div>
+          <div class="dropzone-hint">Columnas: <code>tipo</code> (test / vf), <code>pregunta</code>, <code>opcion_a..d</code>, <code>correcta</code>, <code>explicacion</code> (opcional)</div>
+        </label>
+
+        <div class="upload-feedback hidden" id="upload-feedback"></div>
+
+        <div class="questions-preview-header">
+          <strong>Preguntas cargadas actualmente (<span id="modal-q-count">0</span>)</strong>
+          <span id="modal-q-source" class="source-pill"></span>
+        </div>
+        <div class="questions-preview-list" id="questions-preview-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick QR Modal (when opened mid-game) -->
+  <div class="modal-backdrop hidden" id="qr-modal">
+    <div class="modal-card modal-qr-card">
+      <div class="modal-header">
+        <h3>📱 Unirse al Jardín</h3>
+        <button id="btn-close-qr-modal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div class="qr-modal-content">
+        <img id="modal-qr-img" alt="QR de sala" />
+        <div class="qr-modal-code">Sala: <strong id="modal-qr-code">----</strong></div>
+        <div class="qr-modal-url" id="modal-qr-url"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/plants.js"></script>
+  <script src="/js/profe.js"></script>
+</body>
+</html>

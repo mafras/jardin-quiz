@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jugar · Jardín Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/jugar.css" />
+</head>
+<body>
+  <main class="student-app">
+    <header class="student-topbar">
+      <div class="student-brand">🌱 Jardín Quiz</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="/profe" style="font-size:0.78rem;font-weight:800;color:#15803d;text-decoration:none;">Soy profe</a>
+        <div class="conn-pill" id="conn-pill">Conectado</div>
+      </div>
+    </header>
+
+    <!-- STEP 1: JOIN & CUSTOMIZE -->
+    <section id="screen-join" class="card join-card">
+      <h1>Prepara tu maceta</h1>
+      <p class="sub">Elige tu nombre, tu planta favorita y el color de tu maceta.</p>
+
+      <div class="preview-stage">
+        <div id="join-pot-preview" class="join-pot-preview"></div>
+      </div>
+
+      <form id="join-form" class="join-form">
+        <div class="row-2">
+          <label class="field">
+            <span>Código de sala</span>
+            <input type="text" id="input-code" maxlength="6" placeholder="Ej: A7K2" autocomplete="off" required />
+          </label>
+          <label class="field">
+            <span>Tu nombre</span>
+            <input type="text" id="input-name" maxlength="16" placeholder="Tu nombre" autocomplete="nickname" required />
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Tipo de planta</span>
+          <div class="plant-picker" id="plant-picker"></div>
+        </div>
+
+        <div class="field">
+          <span>Color de maceta</span>
+          <div class="color-picker" id="color-picker"></div>
+        </div>
+
+        <div class="form-error hidden" id="join-error"></div>
+
+        <button type="submit" id="btn-join" class="btn btn-primary btn-block">
+          🌱 ¡Plantar mi semilla!
+        </button>
+      </form>
+    </section>
+
+    <!-- STEP 2: LOBBY WAITING -->
+    <section id="screen-lobby" class="card status-card hidden">
+      <div class="room-tag">Sala <strong id="lobby-code-badge">----</strong></div>
+      <div class="player-pot-hero" id="lobby-pot-svg"></div>
+      <h2 id="lobby-player-name">Jardinero</h2>
+      <p class="status-msg">Tu semilla ya está en el jardín del profe.<br />Esperando a que empiece la partida...</p>
+      <button id="btn-leave-room" class="btn btn-ghost btn-sm">Cambiar nombre o maceta</button>
+    </section>
+
+    <!-- STEP 3: ACTIVE QUESTION -->
+    <section id="screen-question" class="card question-card hidden">
+      <div class="q-meta-row">
+        <span class="q-badge" id="student-q-num">Pregunta 1</span>
+        <span class="score-badge" id="student-score-pill">0 pts</span>
+      </div>
+
+      <h2 class="student-q-text" id="student-q-text">...</h2>
+
+      <div class="student-options" id="student-options"></div>
+
+      <div class="answered-wait hidden" id="student-answered-wait">
+        <div class="wait-icon">✅</div>
+        <div>
+          <strong>¡Respuesta enviada!</strong>
+          <p>Esperando a que el profe cierre la pregunta...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: REVEAL RESULT -->
+    <section id="screen-reveal" class="card status-card hidden">
+      <div class="result-banner" id="result-banner"></div>
+      <div class="player-pot-hero" id="reveal-pot-svg"></div>
+      <div class="stage-chip" id="reveal-stage-chip">Semilla · 0 pts</div>
+      <p class="result-explanation hidden" id="result-explanation"></p>
+      <div class="rank-line" id="reveal-rank-line"></div>
+    </section>
+
+    <!-- STEP 5: FINISHED -->
+    <section id="screen-finished" class="card status-card hidden">
+      <div class="room-tag">🏆 Fin de la partida</div>
+      <div class="player-pot-hero" id="finished-pot-svg"></div>
+      <h2 id="finished-rank-title">¡Buen trabajo!</h2>
+      <p class="status-msg" id="finished-summary"></p>
+      <button id="btn-join-another" class="btn btn-secondary">Unirme a otra sala</button>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/plants.js"></script>
+  <script src="/js/jugar.js"></script>
+</body>
+</html>

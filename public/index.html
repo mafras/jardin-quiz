@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jardín Quiz · Juego de Jardinería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <style>
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #ecfdf5 0%, #faf7ef 62%, #fef3c7 100%);
+    }
+    .landing {
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      color: #14532d;
+      line-height: 1.08;
+    }
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 560px;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .role-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid #e2efe5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .role-card:hover {
+      transform: translateY(-4px);
+      border-color: #4ade80;
+    }
+    .role-icon {
+      font-size: 3.1rem;
+      line-height: 1;
+    }
+    .role-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #14532d;
+    }
+    .role-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .role-card .btn {
+      margin-top: 8px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main class="landing">
+    <div class="hero-badge">🌱 Quiz interactivo de jardinería</div>
+    <h1>Jardín Quiz</h1>
+    <p class="subtitle">
+      Responde preguntas desde el móvil, consigue regaderas doradas, plateadas o bronce y haz crecer tu planta en el jardín de clase.
+    </p>
+    <div class="cards">
+      <a href="/profe" class="role-card">
+        <div class="role-icon">🧑‍🏫</div>
+        <div class="role-title">Pantalla del Profe</div>
+        <p class="role-desc">
+          Crea la sala con código QR, proyecta las 14 macetas, carga preguntas desde Excel/CSV/JSON y controla el ritmo.
+        </p>
+        <span class="btn btn-primary">Abrir pantalla del profe</span>
+      </a>
+      <a href="/jugar" class="role-card">
+        <div class="role-icon">🪴</div>
+        <div class="role-title">Soy Alumno</div>
+        <p class="role-desc">
+          Introduce el código de sala, elige tu nombre, tu planta y el color de tu maceta para empezar como semilla.
+        </p>
+        <span class="btn btn-amber">Unirme a una sala</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
