@@ -1,7 +1,8 @@
 (function () {
-  const socket = io();
-
+  const socket = io({ autoConnect: false });
   const STORAGE_KEY = 'jardin_quiz_host';
+  const TEACHER_SESSION_KEY = 'jardin_quiz_teacher_session';
+  let teacherSessionToken = sessionStorage.getItem(TEACHER_SESSION_KEY) || '';
   let roomCode = null;
   let hostSecret = null;
   let currentState = null;
@@ -9,7 +10,7 @@
 
   // Reveal animation state
   let revealAnimKey = null;
-  let revealStage = 'idle'; // idle | cans | rain | settled
+  let revealStage = 'idle'; // idle | cans | clouds | settled
   let animTimers = [];
 
   // DOM Elements
@@ -44,8 +45,12 @@
   const btnPlayAgain = document.getElementById('btn-play-again');
 
   const potsGrid = document.getElementById('pots-grid');
-  const rainOverlay = document.getElementById('rain-overlay');
   const gardenPhaseToast = document.getElementById('garden-phase-toast');
+  const teacherAccessGate = document.getElementById('teacher-access-gate');
+  const teacherAccessForm = document.getElementById('teacher-access-form');
+  const teacherAccessCode = document.getElementById('teacher-access-code');
+  const teacherAccessError = document.getElementById('teacher-access-error');
+  const teacherAccessSubmit = document.getElementById('teacher-access-submit');
 
   const questionsModal = document.getElementById('questions-modal');
   const uploadDropzone = document.getElementById('upload-dropzone');
@@ -65,21 +70,8 @@
     animTimers = [];
   }
 
-  function buildRaindrops() {
-    if (rainOverlay.childElementCount > 0) return;
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 42; i++) {
-      const drop = document.createElement('div');
-      drop.className = 'raindrop';
-      drop.style.left = `${(i * 2.4 + Math.random() * 2) % 100}%`;
-      drop.style.animationDelay = `${(Math.random() * 0.8).toFixed(2)}s`;
-      drop.style.animationDuration = `${(0.55 + Math.random() * 0.35).toFixed(2)}s`;
-      frag.appendChild(drop);
-    }
-    rainOverlay.appendChild(frag);
-  }
-
   function initRoom(forceNew = false) {
+    if (!teacherSessionToken || !socket.connected) return;
     let saved = null;
     if (!forceNew) {
       try {
@@ -137,43 +129,35 @@
     if (hasPodium) {
       revealStage = 'cans';
       renderGardenPots(state);
-      showGardenToast('🚿 ¡Regaderas para los más rápidos!');
+      showGardenToast('🚿 ¡Regaderas para los tres más rápidos!');
 
       animTimers.push(
         setTimeout(() => {
-          revealStage = 'rain';
-          rainOverlay.classList.remove('hidden');
-          buildRaindrops();
+          revealStage = 'clouds';
           renderGardenPots(state);
-          showGardenToast('🌧️ ¡Lluvia general! Crecen las plantas que acertaron');
+          showGardenToast('☁️ Nubes individuales riegan a quienes también acertaron');
         }, 1900)
       );
-
       animTimers.push(
         setTimeout(() => {
           revealStage = 'settled';
-          rainOverlay.classList.add('hidden');
           hideGardenToast();
           renderGardenPots(state);
-        }, 4000)
+        }, 4300)
       );
     } else if (hasAnyCorrect) {
-      revealStage = 'rain';
-      rainOverlay.classList.remove('hidden');
-      buildRaindrops();
+      revealStage = 'clouds';
       renderGardenPots(state);
-      showGardenToast('🌧️ ¡Lluvia general en el jardín!');
+      showGardenToast('☁️ Nubes individuales riegan las plantas acertadas');
       animTimers.push(
         setTimeout(() => {
           revealStage = 'settled';
-          rainOverlay.classList.add('hidden');
           hideGardenToast();
           renderGardenPots(state);
-        }, 2400)
+        }, 2500)
       );
     } else {
       revealStage = 'settled';
-      rainOverlay.classList.add('hidden');
       showGardenToast('☁️ Nadie acertó esta vez: las plantas descansan');
       renderGardenPots(state);
       animTimers.push(setTimeout(hideGardenToast, 2200));
@@ -195,7 +179,7 @@
 
     topRoomCode.textContent = state.code;
     lobbyRoomCode.textContent = state.code;
-    playersCounter.textContent = `🪴 ${state.playersCount} / ${state.maxPots} macetas`;
+    playersCounter.textContent = `🪴 ${state.playersCount} / ${state.maxPlayers} conectados · ${state.visiblePlayersCount} visibles`;
     questionsCountLabel.textContent = `Preguntas (${state.totalQuestions})`;
     lobbyPackName.textContent = state.questionSourceName;
     lobbyPackCount.textContent = state.totalQuestions;
@@ -204,8 +188,7 @@
       clearAnimTimers();
       revealAnimKey = null;
       revealStage = 'idle';
-      rainOverlay.classList.add('hidden');
-      hideGardenToast();
+        hideGardenToast();
     }
 
     renderUpperStage(state);
@@ -327,15 +310,15 @@
   }
 
   function renderGardenPots(state) {
-    const bySlot = new Map(state.players.map((p) => [p.slot, p]));
+    const visiblePlayers = state.players.slice(0, state.maxPots);
     const htmlParts = [];
 
-    for (let slot = 0; slot < state.maxPots; slot++) {
-      const player = bySlot.get(slot);
+    for (let displaySlot = 0; displaySlot < state.maxPots; displaySlot++) {
+      const player = visiblePlayers[displaySlot];
       if (!player) {
         htmlParts.push(`
-          <div class="pot-slot is-empty" data-slot="${slot}">
-            <div class="empty-silhouette">Maceta ${slot + 1}</div>
+          <div class="pot-slot is-empty" data-slot="${displaySlot}">
+            <div class="empty-silhouette">Puesto ${displaySlot + 1}</div>
           </div>
         `);
         continue;
@@ -343,8 +326,9 @@
 
       const isReveal = state.phase === 'reveal';
       const showCan = isReveal && revealStage === 'cans' && player.lastMedal;
-      const showDelta = isReveal && (revealStage === 'rain' || revealStage === 'settled');
-      const grew = showDelta && player.lastCorrect;
+      const showCloud = isReveal && revealStage === 'clouds' && player.lastCorrect && !player.lastMedal;
+      const showDelta = isReveal && revealStage === 'settled';
+      const grew = isReveal && player.lastCorrect && (revealStage === 'clouds' || revealStage === 'settled');
       const missed = showDelta && player.lastCorrect === false;
 
       let mood = 'idle';
@@ -355,8 +339,8 @@
 
       const slotClasses = ['pot-slot'];
       if (!player.connected) slotClasses.push('is-offline');
-      if (grew && revealStage === 'rain') slotClasses.push('just-grew');
-      if (missed && revealStage === 'rain') slotClasses.push('just-missed');
+      if (grew && revealStage === 'clouds') slotClasses.push('just-grew');
+      if (missed) slotClasses.push('just-missed');
 
       const svgHtml = window.GardenPlants.renderPlantPotSVG({
         plantType: player.plantType,
@@ -370,6 +354,16 @@
 
       const canHtml = showCan
         ? `<div class="watering-can-overlay">${window.GardenPlants.renderWateringCanSVG(player.lastMedal)}</div>`
+        : '';
+      const cloudHtml = showCloud
+        ? `<div class="watering-cloud-overlay" style="--cloud-delay:${Math.min(displaySlot * 0.1, 1.4)}s" aria-hidden="true">
+            <svg viewBox="0 0 84 64" class="watering-cloud-svg">
+              <path d="M22 38c-8 0-13-5-13-12s5-12 13-12c3-8 10-12 18-12 10 0 18 7 20 16 8-2 15 4 15 12 0 7-5 12-13 12H22Z" fill="#ffffff" stroke="#7ab7c8" stroke-width="2"/>
+              <path class="cloud-drop drop-one" d="M27 44c-2 4-4 7-4 9a4 4 0 0 0 8 0c0-2-2-5-4-9Z" fill="#38bdf8"/>
+              <path class="cloud-drop drop-two" d="M43 44c-2 4-4 7-4 9a4 4 0 0 0 8 0c0-2-2-5-4-9Z" fill="#0ea5e9"/>
+              <path class="cloud-drop drop-three" d="M59 44c-2 4-4 7-4 9a4 4 0 0 0 8 0c0-2-2-5-4-9Z" fill="#38bdf8"/>
+            </svg>
+          </div>`
         : '';
 
       const deltaHtml = showDelta
@@ -388,8 +382,9 @@
           : '';
 
       htmlParts.push(`
-        <div class="${slotClasses.join(' ')}" data-slot="${slot}">
+        <div class="${slotClasses.join(' ')}" data-slot="${displaySlot}">
           ${canHtml}
+          ${cloudHtml}
           ${deltaHtml}
           ${answeredHtml}
           <div class="pot-visual-wrap">${svgHtml}</div>
@@ -442,7 +437,10 @@
       const base64 = arrayBufferToBase64(arrayBuf);
       const res = await fetch(`/api/rooms/${roomCode}/questions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${teacherSessionToken}`
+        },
         body: JSON.stringify({
           hostSecret,
           filename: file.name,
@@ -486,6 +484,17 @@
     initRoom(false);
   });
 
+  socket.on('connect_error', (error) => {
+    if (error && error.message === 'teacher_session_expired') {
+      teacherSessionToken = '';
+      sessionStorage.removeItem(TEACHER_SESSION_KEY);
+      teacherAccessGate.classList.remove('hidden');
+      teacherAccessError.textContent = 'La sesión caducó. Introduce de nuevo el código.';
+      teacherAccessError.classList.remove('hidden');
+      socket.disconnect();
+    }
+  });
+
   socket.on('host:state', (state) => {
     handleStateUpdate(state);
   });
@@ -526,6 +535,44 @@
     const playerId = kickBtn.getAttribute('data-kick-id');
     socket.emit('host:kick_player', { code: roomCode, hostSecret, playerId });
   });
+
+  teacherAccessForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    teacherAccessError.classList.add('hidden');
+    teacherAccessSubmit.disabled = true;
+    teacherAccessSubmit.textContent = 'Comprobando…';
+    try {
+      const response = await fetch('/api/teacher/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: teacherAccessCode.value })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'No se pudo validar el código.');
+      teacherSessionToken = result.teacherSessionToken;
+      sessionStorage.setItem(TEACHER_SESSION_KEY, teacherSessionToken);
+      teacherAccessCode.value = '';
+      teacherAccessGate.classList.add('hidden');
+      socket.auth = { teacherSessionToken };
+      socket.connect();
+    } catch (error) {
+      teacherAccessError.textContent = error.message || 'No se pudo validar el código.';
+      teacherAccessError.classList.remove('hidden');
+      teacherAccessCode.focus();
+    } finally {
+      teacherAccessSubmit.disabled = false;
+      teacherAccessSubmit.textContent = 'Entrar';
+    }
+  });
+
+  if (teacherSessionToken) {
+    teacherAccessGate.classList.add('hidden');
+    socket.auth = { teacherSessionToken };
+    socket.connect();
+  } else {
+    teacherAccessGate.classList.remove('hidden');
+    teacherAccessCode.focus();
+  }
 
   // Modals
   const openQuestionsModal = () => {
@@ -571,7 +618,10 @@
     if (!roomCode || !hostSecret) return;
     const res = await fetch(`/api/rooms/${roomCode}/questions/reset`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${teacherSessionToken}`
+      },
       body: JSON.stringify({ hostSecret })
     });
     if (res.ok) {
