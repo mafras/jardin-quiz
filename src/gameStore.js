@@ -1,7 +1,9 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
-const MAX_POTS = 14;
+const MAX_PLAYERS = 30;
+const VISIBLE_PLANTS = 15;
 
 const PLANT_TYPES = [
   { id: 'tomate', name: 'Tomatera', emoji: '🍅', fruitColor: '#ef4444' },
@@ -32,19 +34,17 @@ function loadDefaultQuestions() {
 
 function generateRoomCode(existingRooms) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let attempt = 0; attempt < 100; attempt++) {
-    code = '';
+  while (true) {
+    let code = '';
     for (let i = 0; i < 4; i++) {
-      code += chars[Math.floor(Math.random() * chars.length)];
+      code += chars[crypto.randomInt(chars.length)];
     }
     if (!existingRooms.has(code)) return code;
   }
-  return String(Math.floor(1000 + Math.random() * 9000));
 }
 
 function generateToken() {
-  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  return crypto.randomBytes(32).toString('base64url');
 }
 
 function computeStageAndHeight(points, totalQuestions, maxCurrentPoints) {
@@ -141,13 +141,13 @@ class GameStore {
       }
     }
 
-    if (room.players.size >= MAX_POTS) {
-      return { error: `El jardín ya tiene ${MAX_POTS} macetas (máximo en pantalla).` };
+    if (room.players.size >= MAX_PLAYERS) {
+      return { error: `La sala ya está completa (máximo ${MAX_PLAYERS} alumnos).` };
     }
 
     const usedSlots = new Set([...room.players.values()].map((p) => p.slot));
     let slot = 0;
-    while (usedSlots.has(slot) && slot < MAX_POTS) slot++;
+    while (usedSlots.has(slot) && slot < MAX_PLAYERS) slot++;
 
     const validPlant = PLANT_TYPES.some((p) => p.id === plantType) ? plantType : PLANT_TYPES[0].id;
     const validPot = POT_COLORS.some((c) => c.id === potColor) ? potColor : POT_COLORS[0].id;
@@ -409,17 +409,25 @@ class GameStore {
 
   getHostState(room) {
     const q = room.questions[room.currentQuestionIndex] || null;
+    const rankedPlayers = this.getPlayersSnapshot(room).sort(
+      (a, b) => b.points - a.points || b.correctCount - a.correctCount || a.slot - b.slot
+    );
     return {
       code: room.code,
       phase: room.phase,
-      maxPots: MAX_POTS,
+      maxPots: VISIBLE_PLANTS,
+      maxPlayers: MAX_PLAYERS,
+      visiblePlayersCount: Math.min(room.players.size, VISIBLE_PLANTS),
       questionSourceName: room.questionSourceName,
       totalQuestions: room.questions.length,
       currentQuestionIndex: room.currentQuestionIndex,
       questionStartedAt: room.questionStartedAt,
       answeredCount: room.answers.size,
       playersCount: room.players.size,
-      players: this.getPlayersSnapshot(room),
+      players: rankedPlayers.slice(0, VISIBLE_PLANTS).map((player, index) => ({
+        ...player,
+        displayRank: index + 1
+      })),
       currentQuestion: q
         ? {
             id: q.id,
@@ -479,7 +487,8 @@ class GameStore {
 }
 
 module.exports = {
-  MAX_POTS,
+  MAX_PLAYERS,
+  VISIBLE_PLANTS,
   PLANT_TYPES,
   POT_COLORS,
   GameStore
