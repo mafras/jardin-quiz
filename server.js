@@ -1,11 +1,12 @@
 const path = require('path');
+const crypto = require('crypto');
 const os = require('os');
 const http = require('http');
 const express = require('express');
 const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 
-const { MAX_POTS, PLANT_TYPES, POT_COLORS, GameStore } = require('./src/gameStore');
+const { MAX_PLAYERS, VISIBLE_PLANTS, PLANT_TYPES, POT_COLORS, GameStore } = require('./src/gameStore');
 const {
   parseQuestionsFile,
   buildXlsxTemplateBuffer,
@@ -28,6 +29,41 @@ const io = new Server(server, {
 });
 
 const store = new GameStore();
+
+const TEACHER_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LOGIN_ATTEMPTS = 5;
+const teacherSessions = new Map();
+const failedTeacherLogins = new Map();
+
+function isValidTeacherSession(token) {
+  if (!token) return false;
+  const expiresAt = teacherSessions.get(token);
+  if (!expiresAt) return false;
+  if (expiresAt <= Date.now()) {
+    teacherSessions.delete(token);
+    return false;
+  }
+  return true;
+}
+
+function requireTeacherHttp(req, res, next) {
+  const authorization = req.get('authorization') || '';
+  const token = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
+  if (!isValidTeacherSession(token)) {
+    return res.status(401).json({ error: 'Acceso de profesor caducado. Vuelve a introducir el código.' });
+  }
+  next();
+}
+
+function requireTeacherSocket(socket, callback) {
+  if (socket.data.isTeacher) return true;
+  if (typeof callback === 'function') {
+    callback({ error: 'Acceso reservado a profesores. Introduce el código.' });
+  }
+  return false;
+}
+
 
 function isPrivateOrLocalHost(hostname) {
   const h = String(hostname || '').split(':')[0].toLowerCase();
@@ -111,13 +147,53 @@ app.get('/inicio', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+app.post('/api/teacher/login', (req, res) => {
+  const expectedCode = String(process.env.TEACHER_ACCESS_CODE || '');
+  if (!expectedCode) {
+    return res.status(503).json({ error: 'El acceso de profesores todavía no está configurado.' });
+  }
+
+  const now = Date.now();
+  for (const [ip, attempt] of failedTeacherLogins.entries()) {
+    if (now - attempt.startedAt >= LOGIN_WINDOW_MS) failedTeacherLogins.delete(ip);
+  }
+
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  let attempt = failedTeacherLogins.get(ip);
+  if (!attempt || now - attempt.startedAt >= LOGIN_WINDOW_MS) {
+    attempt = { startedAt: now, count: 0 };
+    failedTeacherLogins.set(ip, attempt);
+  }
+  if (attempt.count >= MAX_LOGIN_ATTEMPTS) {
+    return res.status(429).json({ error: 'Demasiados intentos. Espera 15 minutos y vuelve a probar.' });
+  }
+
+  const submittedCode = Buffer.from(String((req.body || {}).code || ''), 'utf8');
+  const configuredCode = Buffer.from(expectedCode, 'utf8');
+  const matches = submittedCode.length === configuredCode.length &&
+    crypto.timingSafeEqual(submittedCode, configuredCode);
+  if (!matches) {
+    attempt.count += 1;
+    return res.status(401).json({ error: 'Código incorrecto.' });
+  }
+
+  failedTeacherLogins.delete(ip);
+  const teacherSessionToken = crypto.randomBytes(32).toString('base64url');
+  for (const [token, expiresAt] of teacherSessions.entries()) {
+    if (expiresAt <= now) teacherSessions.delete(token);
+  }
+  teacherSessions.set(teacherSessionToken, now + TEACHER_SESSION_TTL_MS);
+  res.json({ ok: true, teacherSessionToken, expiresInSeconds: TEACHER_SESSION_TTL_MS / 1000 });
+});
+
 app.get('/healthz', (req, res) => {
   res.json({ ok: true, rooms: store.rooms.size });
 });
 
 app.get('/api/catalog', (req, res) => {
   res.json({
-    maxPots: MAX_POTS,
+    maxPots: VISIBLE_PLANTS,
+    maxPlayers: MAX_PLAYERS,
     plantTypes: PLANT_TYPES,
     potColors: POT_COLORS
   });
@@ -148,7 +224,7 @@ app.get('/api/room/:code/info', async (req, res) => {
   });
 });
 
-app.post('/api/rooms/:code/questions', async (req, res) => {
+app.post('/api/rooms/:code/questions', requireTeacherHttp, async (req, res) => {
   try {
     const room = store.getRoom(req.params.code);
     if (!room) return res.status(404).json({ error: 'Sala no encontrada.' });
@@ -177,7 +253,7 @@ app.post('/api/rooms/:code/questions', async (req, res) => {
   }
 });
 
-app.post('/api/rooms/:code/questions/reset', (req, res) => {
+app.post('/api/rooms/:code/questions/reset', requireTeacherHttp, (req, res) => {
   const room = store.getRoom(req.params.code);
   if (!room) return res.status(404).json({ error: 'Sala no encontrada.' });
 
@@ -226,8 +302,18 @@ app.get('/:code([A-Za-z0-9]{4,6})', (req, res) => {
 });
 
 // Socket.IO realtime coordination
+io.use((socket, next) => {
+  const token = socket.handshake.auth && socket.handshake.auth.teacherSessionToken;
+  if (token && !isValidTeacherSession(token)) {
+    return next(new Error('teacher_session_expired'));
+  }
+  socket.data.isTeacher = Boolean(token);
+  next();
+});
+
 io.on('connection', (socket) => {
   socket.on('host:create_or_resume', (payload = {}, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const { code, hostSecret } = payload;
     let room = null;
     if (code && hostSecret) {
@@ -253,6 +339,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('host:new_room', (_payload, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const room = store.createRoom(socket.id);
     socket.data.role = 'host';
     socket.data.roomCode = room.code;
@@ -266,6 +353,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('host:start_game', (payload = {}, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const room = store.getRoom(payload.code || socket.data.roomCode);
     if (!room || payload.hostSecret !== room.hostSecret) {
       if (typeof cb === 'function') cb({ error: 'Sala no autorizada.' });
@@ -281,6 +369,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('host:close_question', (payload = {}, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const room = store.getRoom(payload.code || socket.data.roomCode);
     if (!room || payload.hostSecret !== room.hostSecret) {
       if (typeof cb === 'function') cb({ error: 'Sala no autorizada.' });
@@ -296,6 +385,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('host:next_question', (payload = {}, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const room = store.getRoom(payload.code || socket.data.roomCode);
     if (!room || payload.hostSecret !== room.hostSecret) {
       if (typeof cb === 'function') cb({ error: 'Sala no autorizada.' });
@@ -307,6 +397,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('host:reset_game', (payload = {}, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const room = store.getRoom(payload.code || socket.data.roomCode);
     if (!room || payload.hostSecret !== room.hostSecret) {
       if (typeof cb === 'function') cb({ error: 'Sala no autorizada.' });
@@ -318,6 +409,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('host:kick_player', (payload = {}, cb) => {
+    if (!requireTeacherSocket(socket, cb)) return;
     const room = store.getRoom(payload.code || socket.data.roomCode);
     if (!room || payload.hostSecret !== room.hostSecret) {
       if (typeof cb === 'function') cb({ error: 'Sala no autorizada.' });
