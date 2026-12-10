@@ -11,6 +11,18 @@
   <link rel="stylesheet" href="/css/profe.css" />
 </head>
 <body>
+  <div class="teacher-access-gate" id="teacher-access-gate" role="dialog" aria-modal="true" aria-labelledby="teacher-access-title">
+    <form class="teacher-access-card" id="teacher-access-form">
+      <div class="teacher-access-icon" aria-hidden="true">🔐</div>
+      <h1 id="teacher-access-title">Acceso para profes</h1>
+      <p>Introduce el código compartido por el equipo docente.</p>
+      <label class="teacher-access-field" for="teacher-access-code">Código de acceso</label>
+      <input id="teacher-access-code" name="code" type="password" autocomplete="current-password" required />
+      <p class="teacher-access-error hidden" id="teacher-access-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="teacher-access-submit" type="submit">Entrar</button>
+    </form>
+  </div>
+
   <div class="profe-app">
     <!-- Top Bar -->
     <header class="topbar">
@@ -23,7 +35,7 @@
         <button id="btn-show-qr" class="btn btn-ghost btn-sm" title="Ver QR de acceso">📱 Ver QR</button>
       </div>
       <div class="topbar-right">
-        <span class="players-counter" id="players-counter">🪴 0 / 14 macetas</span>
+        <span class="players-counter" id="players-counter">🪴 0 / 30 conectados</span>
         <button id="btn-open-questions" class="btn btn-secondary btn-sm">
           📚 <span id="questions-count-label">Preguntas (10)</span>
         </button>
@@ -61,7 +73,7 @@
             </button>
           </div>
           <p class="lobby-hint" id="lobby-hint">
-            Cuando los alumnos entren, sus macetas aparecerán abajo empezando como semilla (máximo 14 en pantalla).
+            Pueden conectarse hasta 30 alumnos; en el jardín se muestran los 15 con más puntos.
           </p>
         </div>
       </div>
@@ -117,7 +129,7 @@
       </div>
     </section>
 
-    <!-- Lower Always-Visible 14-Pot Garden Stage -->
+    <!-- Jardín con las 15 plantas mejor clasificadas -->
     <section class="garden-stage" id="garden-stage">
       <div class="garden-sky-decor" aria-hidden="true">
         <div class="sun-glow"></div>
@@ -125,13 +137,10 @@
         <div class="cloud cloud-2">☁️</div>
       </div>
 
-      <!-- Rain Overlay for general rain animation -->
-      <div class="rain-overlay hidden" id="rain-overlay" aria-hidden="true"></div>
-
       <!-- Status Toast on Garden -->
       <div class="garden-phase-toast hidden" id="garden-phase-toast"></div>
 
-      <!-- 14 Pots Row -->
+      <!-- 15 visible plant slots -->
       <div class="pots-grid" id="pots-grid"></div>
 
       <!-- Greenhouse wooden shelf -->
