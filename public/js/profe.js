@@ -368,7 +368,7 @@
 
       const deltaHtml = showDelta
         ? player.lastCorrect
-          ? `<div class="delta-pill gain">+${player.lastGained} pts</div>`
+          ? `<div class="delta-pill gain">+${player.lastGrowthCm} cm</div>`
           : `<div class="delta-pill miss">No crece</div>`
         : '';
 
@@ -393,7 +393,7 @@
             <div class="pot-name" title="${escapeHtml(player.name)}">${escapeHtml(player.name)}</div>
             <div class="pot-stats">
               <span>${plantMeta.emoji}</span>
-              <span>${player.points} pts</span>
+              <span>${player.heightCm} cm</span>
             </div>
           </div>
         </div>
