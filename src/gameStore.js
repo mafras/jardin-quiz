@@ -4,6 +4,8 @@ const crypto = require('crypto');
 
 const MAX_PLAYERS = 30;
 const VISIBLE_PLANTS = 15;
+const POINTS_PER_CM = 60;
+const MAX_PLANT_HEIGHT_CM = 25;
 
 const PLANT_TYPES = [
   { id: 'tomate', name: 'Tomatera', emoji: '🍅', fruitColor: '#ef4444' },
@@ -47,9 +49,15 @@ function generateToken() {
   return crypto.randomBytes(32).toString('base64url');
 }
 
-function computeStageAndHeight(points, totalQuestions, maxCurrentPoints) {
+function pointsToHeightCm(points) {
+  return Math.min(MAX_PLANT_HEIGHT_CM, Math.max(0, Math.round((Number(points) || 0) / POINTS_PER_CM)));
+}
+
+function computeStageAndHeight(points, totalQuestions) {
+  const heightCm = pointsToHeightCm(points);
+  const heightPct = Math.round((heightCm / MAX_PLANT_HEIGHT_CM) * 100);
   if (points <= 0) {
-    return { stage: 'seed', stageLabel: 'Semilla', heightPct: 0 };
+    return { stage: 'seed', stageLabel: 'Semilla', heightPct: 0, heightCm };
   }
 
   const expectedMax = Math.max(120, totalQuestions * 130);
@@ -69,11 +77,7 @@ function computeStageAndHeight(points, totalQuestions, maxCurrentPoints) {
     stageLabel = 'Plántula';
   }
 
-  // Height tracks points smoothly so whoever has more points is visibly taller.
-  const visualCeiling = Math.max(expectedMax, maxCurrentPoints, 150);
-  const heightPct = Math.min(100, Math.max(12, Math.round((points / visualCeiling) * 100)));
-
-  return { stage, stageLabel, heightPct };
+  return { stage, stageLabel, heightPct, heightCm };
 }
 
 class GameStore {
@@ -388,7 +392,7 @@ class GameStore {
 
     return allPlayers
       .map((p) => {
-        const growth = computeStageAndHeight(p.points, totalQ, maxCurrentPoints);
+        const growth = computeStageAndHeight(p.points, totalQ);
         const hasAnswered = room.phase === 'question' && room.answers.has(p.id);
         const isLeader = maxCurrentPoints > 0 && p.points === maxCurrentPoints;
         return {
@@ -407,7 +411,11 @@ class GameStore {
           isLeader,
           stage: growth.stage,
           stageLabel: growth.stageLabel,
-          heightPct: growth.heightPct
+          heightPct: growth.heightPct,
+          heightCm: growth.heightCm,
+          lastGrowthCm: p.lastCorrect
+            ? Math.max(0, growth.heightCm - pointsToHeightCm(p.points - p.lastGained))
+            : 0
         };
       })
       .sort((a, b) => a.slot - b.slot);
