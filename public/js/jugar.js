@@ -136,7 +136,7 @@
       if (!q) return;
 
       document.getElementById('student-q-num').textContent = `Pregunta ${state.currentQuestionIndex + 1} / ${state.totalQuestions}`;
-      document.getElementById('student-score-pill').textContent = `${me.points} pts`;
+      document.getElementById('student-score-pill').textContent = `${me.heightCm} cm`;
       document.getElementById('student-q-text').textContent = q.question;
 
       const hasAnswered = state.myAnswerIndex !== null && state.myAnswerIndex !== undefined;
@@ -175,16 +175,16 @@
       if (me.lastCorrect) {
         if (me.lastMedal === 'gold') {
           banner.className = 'result-banner gold';
-          banner.textContent = `🥇 ¡Regadera Dorada! El más rápido (+${me.lastGained} pts)`;
+          banner.textContent = `🥇 ¡Regadera Dorada! El más rápido (+${me.lastGrowthCm} cm)`;
         } else if (me.lastMedal === 'silver') {
           banner.className = 'result-banner silver';
-          banner.textContent = `🥈 ¡Regadera Plateada! 2.º más rápido (+${me.lastGained} pts)`;
+          banner.textContent = `🥈 ¡Regadera Plateada! 2.º más rápido (+${me.lastGrowthCm} cm)`;
         } else if (me.lastMedal === 'bronze') {
           banner.className = 'result-banner bronze';
-          banner.textContent = `🥉 ¡Regadera de Bronce! 3.º más rápido (+${me.lastGained} pts)`;
+          banner.textContent = `🥉 ¡Regadera de Bronce! 3.º más rápido (+${me.lastGrowthCm} cm)`;
         } else {
           banner.className = 'result-banner win';
-          banner.textContent = `🌧️ ¡Correcto! Tu planta crece (+${me.lastGained} pts)`;
+          banner.textContent = `🌧️ ¡Correcto! Tu planta crece (+${me.lastGrowthCm} cm)`;
         }
       } else {
         const rightText =
@@ -207,7 +207,7 @@
         lastMedal: me.lastMedal
       });
 
-      document.getElementById('reveal-stage-chip').textContent = `${me.stageLabel} · ${me.points} pts`;
+      document.getElementById('reveal-stage-chip').textContent = `${me.stageLabel} · ${me.heightCm} cm`;
       document.getElementById('reveal-rank-line').textContent = `Puesto ${state.rank} de ${state.totalPlayers}`;
 
       if (state.currentQuestion && state.currentQuestion.explanation) {
@@ -233,7 +233,7 @@
         state.rank === 1 ? '👑 ¡Tu planta ganó el jardín!' : `¡Terminaste en el puesto ${state.rank}.º!`;
       document.getElementById(
         'finished-summary'
-      ).textContent = `${me.points} puntos · ${me.correctCount} de ${state.totalQuestions} aciertos · Etapa: ${me.stageLabel}`;
+      ).textContent = `${me.heightCm} cm · ${me.correctCount} de ${state.totalQuestions} aciertos · Etapa: ${me.stageLabel}`;
     }
   }
 
