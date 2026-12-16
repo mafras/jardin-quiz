@@ -2,7 +2,7 @@
   {
     "id": "q1",
     "type": "test",
-    "question": "¿Qué especie de pino es muy habitual en los pinares mediterráneos de menor altitud de Castellón?",
+    "question": "¿Qué tipo de pino es muy común en los montes de Castellón?",
     "options": [
       "Pino carrasco",
       "Pino silvestre",
@@ -10,12 +10,12 @@
       "Pino piñonero exclusivamente"
     ],
     "correctIndex": 0,
-    "explanation": "El pino carrasco (Pinus halepensis) forma pinares muy extendidos en el Mediterráneo valenciano, incluidas zonas de Castellón."
+    "explanation": "El pino carrasco (Pinus halepensis) es muy común en los montes mediterráneos de la provincia."
   },
   {
     "id": "q2",
     "type": "test",
-    "question": "¿Qué maquinaria es la más adecuada para triturar restos de poda y ramas?",
+    "question": "¿Qué máquina se utiliza para triturar ramas y restos de poda?",
     "options": [
       "Desbrozadora",
       "Trituradora de restos vegetales",
@@ -23,25 +23,25 @@
       "Ahoyadora"
     ],
     "correctIndex": 1,
-    "explanation": "La trituradora reduce las ramas a astillas y facilita su gestión o aprovechamiento."
+    "explanation": "La trituradora corta ramas y restos de poda en fragmentos para facilitar su gestión o aprovechamiento."
   },
   {
     "id": "q3",
     "type": "test",
-    "question": "¿En qué época es más recomendable realizar la siembra de muchas especies mediterráneas?",
+    "question": "¿Para qué sirve un rastrillo en jardinería?",
     "options": [
-      "En pleno verano",
-      "En otoño",
-      "En los días de más calor",
-      "Siempre en enero"
+      "Para cortar árboles",
+      "Para recoger hojas y restos vegetales",
+      "Para regar las plantas",
+      "Para cavar agujeros"
     ],
     "correctIndex": 1,
-    "explanation": "El otoño permite aprovechar las lluvias y temperaturas suaves antes del verano. La época exacta depende de cada especie."
+    "explanation": "El rastrillo permite juntar hojas y otros restos vegetales sueltos."
   },
   {
     "id": "q4",
     "type": "test",
-    "question": "¿Qué árbol es especialmente característico de la Sierra de Espadán, en Castellón?",
+    "question": "¿Qué árbol es típico de los bosques mediterráneos de Castellón?",
     "options": [
       "Abeto blanco",
       "Alcornoque",
@@ -49,38 +49,38 @@
       "Haya"
     ],
     "correctIndex": 1,
-    "explanation": "La Sierra de Espadán destaca por sus alcornocales; el alcornoque (Quercus suber) es uno de sus árboles más emblemáticos."
+    "explanation": "El alcornoque (Quercus suber) forma bosques característicos de zonas de Castellón como la Sierra de Espadán."
   },
   {
     "id": "q5",
     "type": "test",
-    "question": "¿Para qué sirve el sistema de riego por goteo?",
+    "question": "¿Para qué sirve el riego por goteo?",
     "options": [
       "Para inundar el terreno",
-      "Para aportar agua directamente cerca de las raíces",
-      "Para eliminar las malas hierbas",
-      "Para airear el suelo"
+      "Para llevar agua cerca de las raíces de las plantas",
+      "Para quitar las malas hierbas",
+      "Para remover la tierra"
     ],
     "correctIndex": 1,
-    "explanation": "El goteo aporta agua poco a poco junto a la zona de las raíces y reduce pérdidas por evaporación."
+    "explanation": "El goteo aporta agua de forma localizada cerca de las raíces de las plantas."
   },
   {
     "id": "q6",
     "type": "test",
-    "question": "¿Qué equipo de protección es imprescindible al utilizar una motosierra?",
+    "question": "¿Qué protección debemos llevar al utilizar una motosierra?",
     "options": [
-      "Gafas de sol únicamente",
-      "Guantes de jardinería normales",
-      "Equipo de protección anticorte adecuado",
-      "Un chaleco reflectante únicamente"
+      "Solo gafas de sol",
+      "Guantes normales de jardinería",
+      "Ropa y equipo de protección anticorte",
+      "Solo un chaleco reflectante"
     ],
     "correctIndex": 2,
-    "explanation": "Se necesita equipo específico, como pantalón anticorte, casco con pantalla, protección auditiva, guantes y botas adecuadas."
+    "explanation": "Al usar una motosierra hay que llevar equipos específicos, como pantalón anticorte, casco con pantalla, protección auditiva, guantes y botas adecuadas."
   },
   {
     "id": "q7",
     "type": "test",
-    "question": "¿Qué especie arbustiva aromática es muy común en el monte mediterráneo de Castellón?",
+    "question": "¿Qué planta aromática es muy común en los montes de Castellón?",
     "options": [
       "Romero",
       "Hortensia",
@@ -88,12 +88,12 @@
       "Azalea"
     ],
     "correctIndex": 0,
-    "explanation": "El romero (Salvia rosmarinus) es un arbusto aromático propio de muchos matorrales mediterráneos."
+    "explanation": "El romero es una planta aromática común en el matorral mediterráneo de Castellón."
   },
   {
     "id": "q8",
     "type": "test",
-    "question": "¿Qué herramienta se utiliza principalmente para airear y remover la tierra en un jardín?",
+    "question": "¿Qué herramienta se utiliza para remover y airear la tierra?",
     "options": [
       "Rastrillo de hojas",
       "Horca de jardín",
@@ -101,32 +101,32 @@
       "Soplador"
     ],
     "correctIndex": 1,
-    "explanation": "Los dientes de la horca penetran en el suelo y ayudan a aflojarlo y airearlo."
+    "explanation": "Los dientes de la horca de jardín aflojan el suelo y facilitan que entre aire."
   },
   {
     "id": "q9",
     "type": "test",
-    "question": "¿Qué significa que una planta sea autóctona?",
+    "question": "¿Qué debemos hacer con las hojas secas que caen de los árboles?",
     "options": [
-      "Que procede de otro continente",
-      "Que necesita mucha agua",
-      "Que es propia de una zona o región",
-      "Que solo crece en viveros"
+      "Dejarlas siempre acumuladas",
+      "Recogerlas y retirarlas cuando sea necesario",
+      "Quemarlas en el monte",
+      "Echarlas sobre los caminos"
     ],
-    "correctIndex": 2,
-    "explanation": "Una planta autóctona es propia de la región donde vive de forma natural."
+    "correctIndex": 1,
+    "explanation": "Se retiran cuando se acumulan en zonas donde molestan; las recogidas pueden aprovecharse para compost o acolchado."
   },
   {
     "id": "q10",
     "type": "test",
-    "question": "¿Qué trabajo forestal ayuda a reducir la continuidad del combustible vegetal y el riesgo de propagación de incendios?",
+    "question": "¿Qué herramienta se utiliza para cortar las ramas pequeñas de los árboles y arbustos?",
     "options": [
-      "Aumentar la densidad de matorral",
-      "Desbrozar selectivamente y gestionar la vegetación",
-      "Regar todos los árboles diariamente",
-      "Plantar especies sin planificación"
+      "Tijeras de poda",
+      "Rastrillo",
+      "Pala",
+      "Regadera"
     ],
-    "correctIndex": 1,
-    "explanation": "La gestión selectiva del matorral puede crear discontinuidades en la vegetación y dificultar que el fuego se propague."
+    "correctIndex": 0,
+    "explanation": "Las tijeras de poda sirven para cortar ramas y tallos pequeños; las ramas gruesas requieren otra herramienta."
   }
 ]
