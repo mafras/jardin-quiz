@@ -299,7 +299,7 @@
                 <div class="podium-rank-emoji">${medals[idx]}</div>
                 <div>
                   <div class="podium-card-name">${escapeHtml(p.name)}</div>
-                  <div class="podium-card-meta">${plant.emoji || '🌱'} ${p.points} pts · ${p.correctCount}/${state.totalQuestions} aciertos</div>
+                  <div class="podium-card-meta">${plant.emoji || '🌱'} ${p.heightCm} cm · ${p.correctCount}/${state.totalQuestions} aciertos</div>
                 </div>
               </div>
             `;
