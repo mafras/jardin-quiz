@@ -2,111 +2,131 @@
   {
     "id": "q1",
     "type": "test",
-    "question": "¿Qué necesita una semilla principalmente para empezar a germinar?",
+    "question": "¿Qué especie de pino es muy habitual en los pinares mediterráneos de menor altitud de Castellón?",
     "options": [
-      "Agua, oxígeno y temperatura adecuada",
-      "Abono químico fuerte desde el primer día",
-      "Luz solar directa las 24 horas",
-      "Viento frío de montaña"
+      "Pino carrasco",
+      "Pino silvestre",
+      "Pino negro",
+      "Pino piñonero exclusivamente"
     ],
     "correctIndex": 0,
-    "explanation": "La germinación se activa con humedad (agua), oxígeno y una temperatura templada; muchas semillas ni siquiera necesitan luz al principio."
+    "explanation": "El pino carrasco (Pinus halepensis) forma pinares muy extendidos en el Mediterráneo valenciano, incluidas zonas de Castellón."
   },
   {
     "id": "q2",
-    "type": "vf",
-    "question": "Las lombrices de tierra son perjudiciales para las raíces de las plantas del huerto.",
-    "options": ["Verdadero", "Falso"],
+    "type": "test",
+    "question": "¿Qué maquinaria es la más adecuada para triturar restos de poda y ramas?",
+    "options": [
+      "Desbrozadora",
+      "Trituradora de restos vegetales",
+      "Motosierra",
+      "Ahoyadora"
+    ],
     "correctIndex": 1,
-    "explanation": "¡Falso! Las lombrices airean la tierra, mejoran el drenaje y producen humus muy nutritivo."
+    "explanation": "La trituradora reduce las ramas a astillas y facilita su gestión o aprovechamiento."
   },
   {
     "id": "q3",
     "type": "test",
-    "question": "¿Cuál es la mejor hora del día para regar el jardín en verano?",
+    "question": "¿En qué época es más recomendable realizar la siembra de muchas especies mediterráneas?",
     "options": [
-      "A mediodía, con el sol más fuerte",
-      "A primera hora de la mañana o al atardecer",
-      "Justo cuando hace más viento",
-      "Solo una vez al mes"
+      "En pleno verano",
+      "En otoño",
+      "En los días de más calor",
+      "Siempre en enero"
     ],
     "correctIndex": 1,
-    "explanation": "Regar temprano o al caer la tarde evita que el agua se evapore rápido y protege las hojas del efecto lupa."
+    "explanation": "El otoño permite aprovechar las lluvias y temperaturas suaves antes del verano. La época exacta depende de cada especie."
   },
   {
     "id": "q4",
     "type": "test",
-    "question": "¿Qué función principal cumplen las hojas mediante la fotosíntesis?",
+    "question": "¿Qué árbol es especialmente característico de la Sierra de Espadán, en Castellón?",
     "options": [
-      "Sujetar la planta bajo tierra",
-      "Atraer piedras hacia el tallo",
-      "Fabricar alimento usando luz solar, agua y CO₂",
-      "Enfriar las raíces por la noche"
+      "Abeto blanco",
+      "Alcornoque",
+      "Abedul",
+      "Haya"
     ],
-    "correctIndex": 2,
-    "explanation": "La clorofila de las hojas capta la luz del sol para transformar agua y dióxido de carbono en azúcares y oxígeno."
+    "correctIndex": 1,
+    "explanation": "La Sierra de Espadán destaca por sus alcornocales; el alcornoque (Quercus suber) es uno de sus árboles más emblemáticos."
   },
   {
     "id": "q5",
-    "type": "vf",
-    "question": "Las macetas necesitan agujeros de drenaje en la base para evitar que las raíces se pudran.",
-    "options": ["Verdadero", "Falso"],
-    "correctIndex": 0,
-    "explanation": "¡Verdadero! Si el agua se encharca en el fondo, las raíces se quedan sin oxígeno y pueden pudrirse."
+    "type": "test",
+    "question": "¿Para qué sirve el sistema de riego por goteo?",
+    "options": [
+      "Para inundar el terreno",
+      "Para aportar agua directamente cerca de las raíces",
+      "Para eliminar las malas hierbas",
+      "Para airear el suelo"
+    ],
+    "correctIndex": 1,
+    "explanation": "El goteo aporta agua poco a poco junto a la zona de las raíces y reduce pérdidas por evaporación."
   },
   {
     "id": "q6",
     "type": "test",
-    "question": "¿Qué insecto es un gran aliado del huerto porque devora pulgones?",
+    "question": "¿Qué equipo de protección es imprescindible al utilizar una motosierra?",
     "options": [
-      "La mariquita",
-      "El caracol",
-      "La oruga de la col",
-      "El mosquito tigre"
+      "Gafas de sol únicamente",
+      "Guantes de jardinería normales",
+      "Equipo de protección anticorte adecuado",
+      "Un chaleco reflectante únicamente"
     ],
-    "correctIndex": 0,
-    "explanation": "Tanto las mariquitas adultas como sus larvas son depredadoras naturales de los pulgones."
+    "correctIndex": 2,
+    "explanation": "Se necesita equipo específico, como pantalón anticorte, casco con pantalla, protección auditiva, guantes y botas adecuadas."
   },
   {
     "id": "q7",
     "type": "test",
-    "question": "¿Para qué sirve el acolchado o 'mulching' (cubrir el suelo con paja u hojas secas)?",
+    "question": "¿Qué especie arbustiva aromática es muy común en el monte mediterráneo de Castellón?",
     "options": [
-      "Para impedir que llueva",
-      "Para conservar la humedad, frenar malas hierbas y proteger el suelo",
-      "Para oscurecer las flores",
-      "Para endurecer la tierra como cemento"
+      "Romero",
+      "Hortensia",
+      "Camelia",
+      "Azalea"
     ],
-    "correctIndex": 1,
-    "explanation": "El acolchado actúa como una manta natural que mantiene el suelo fresco, húmedo y con menos hierbas no deseadas."
+    "correctIndex": 0,
+    "explanation": "El romero (Salvia rosmarinus) es un arbusto aromático propio de muchos matorrales mediterráneos."
   },
   {
     "id": "q8",
-    "type": "vf",
-    "question": "El compost se elabora mezclando restos orgánicos vegetales como cáscaras, hojas secas y posos de café.",
-    "options": ["Verdadero", "Falso"],
-    "correctIndex": 0,
-    "explanation": "¡Verdadero! El compostaje recicla restos orgánicos en un abono rico para la tierra."
+    "type": "test",
+    "question": "¿Qué herramienta se utiliza principalmente para airear y remover la tierra en un jardín?",
+    "options": [
+      "Rastrillo de hojas",
+      "Horca de jardín",
+      "Cortasetos",
+      "Soplador"
+    ],
+    "correctIndex": 1,
+    "explanation": "Los dientes de la horca penetran en el suelo y ayudan a aflojarlo y airearlo."
   },
   {
     "id": "q9",
     "type": "test",
-    "question": "¿Qué parte de la flor produce el polen necesario para que muchas plantas formen frutos?",
+    "question": "¿Qué significa que una planta sea autóctona?",
     "options": [
-      "Los estambres",
-      "Los sépalos",
-      "El tallo leñoso",
-      "La raíz secundaria"
+      "Que procede de otro continente",
+      "Que necesita mucha agua",
+      "Que es propia de una zona o región",
+      "Que solo crece en viveros"
     ],
-    "correctIndex": 0,
-    "explanation": "Los estambres producen el polen que abejas, viento u otros polinizadores llevan hasta el pistilo."
+    "correctIndex": 2,
+    "explanation": "Una planta autóctona es propia de la región donde vive de forma natural."
   },
   {
     "id": "q10",
-    "type": "vf",
-    "question": "Todas las plantas necesitan exactamente la misma cantidad de agua y de sol directo.",
-    "options": ["Verdadero", "Falso"],
+    "type": "test",
+    "question": "¿Qué trabajo forestal ayuda a reducir la continuidad del combustible vegetal y el riesgo de propagación de incendios?",
+    "options": [
+      "Aumentar la densidad de matorral",
+      "Desbrozar selectivamente y gestionar la vegetación",
+      "Regar todos los árboles diariamente",
+      "Plantar especies sin planificación"
+    ],
     "correctIndex": 1,
-    "explanation": "¡Falso! Un cactus necesita muy poca agua y mucho sol, mientras que un helecho prefiere sombra y humedad constante."
+    "explanation": "La gestión selectiva del matorral puede crear discontinuidades en la vegetación y dificultar que el fuego se propague."
   }
 ]
